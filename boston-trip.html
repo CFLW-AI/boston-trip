@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMHS Orchestra – Boston 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --maroon: #7A0000;
+    --maroon-dark: #5a0000;
+    --maroon-light: #9a1a1a;
+    --gray-dark: #2d2d2d;
+    --gray-mid: #565656;
+    --gray-light: #e5e7e6;
+    --white: #ffffff;
+    --bg: #f5f4f2;
+    --card: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --radius: 14px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--gray-dark);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 100px;
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    color: var(--white);
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -20%;
+    width: 140%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .hero .subtitle {
+    font-size: 17px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 4px;
+  }
+  .hero .dates {
+    font-size: 14px;
+    opacity: 0.7;
+    font-weight: 400;
+  }
+  .hero-skyline {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    align-items: flex-end;
+    opacity: 0.15;
+    height: 40px;
+  }
+  .hero-skyline span {
+    display: block;
+    background: white;
+    border-radius: 2px 2px 0 0;
+  }
+
+  /* Day tabs */
+  .tabs-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    padding: 12px 16px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 12px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    background: var(--card);
+    color: var(--gray-mid);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab.active {
+    background: var(--maroon);
+    color: var(--white);
+    border-color: var(--maroon);
+    box-shadow: 0 4px 12px rgba(122,0,0,0.3);
+  }
+  .tab .tab-day {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+  .tab.active .tab-day { opacity: 0.85; }
+
+  /* Day panels */
+  .day-panel { display: none; padding: 16px; }
+  .day-panel.active { display: block; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 0 4px;
+  }
+  .day-header .day-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--maroon);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .day-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gray-dark);
+  }
+  .day-header .day-date {
+    font-size: 13px;
+    color: var(--gray-mid);
+    font-weight: 500;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--maroon), var(--gray-light));
+    border-radius: 2px;
+  }
+
+  .event {
+    position: relative;
+    margin-bottom: 12px;
+    padding-left: 20px;
+  }
+  .event::before {
+    content: '';
+    position: absolute;
+    left: -17px;
+    top: 16px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2.5px solid var(--maroon);
+    z-index: 1;
+  }
+  .event.transit::before {
+    width: 8px;
+    height: 8px;
+    left: -16px;
+    top: 14px;
+    border-color: #bbb;
+    background: #ddd;
+  }
+
+  .event-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+  .event-card:active {
+    transform: scale(0.985);
+  }
+  .event.highlight .event-card {
+    border-left: 4px solid var(--maroon);
+    background: linear-gradient(135deg, #fff9f9 0%, #ffffff 100%);
+  }
+  .event.transit .event-card {
+    background: var(--gray-light);
+    box-shadow: none;
+    padding: 10px 14px;
+  }
+  .event.meal .event-card {
+    border-left: 4px solid #e8913a;
+  }
+
+  .event-time {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--maroon);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .event.transit .event-time {
+    color: #999;
+    font-weight: 600;
+  }
+  .event-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-dark);
+    line-height: 1.35;
+  }
+  .event.transit .event-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-mid);
+  }
+  .event-detail {
+    font-size: 13px;
+    color: var(--gray-mid);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  .event-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-top: 6px;
+  }
+  .tag-flight { background: #e8f4fd; color: #1a6fb5; }
+  .tag-food { background: #fef3e2; color: #b5711a; }
+  .tag-activity { background: #f0e8fd; color: #6b3fb5; }
+  .tag-performance { background: #fde8e8; color: #b53f3f; }
+  .tag-hotel { background: #e8fde8; color: #3fb55a; }
+  .tag-concert { background: #fde8f5; color: #b53f8a; }
+  .tag-museum { background: #e8f0fd; color: #3f6bb5; }
+  .tag-free { background: #f5fde8; color: #6bb53f; }
+
+  /* Footer info */
+  .info-bar {
+    margin: 20px 16px 0;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .info-bar h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-dark);
+    margin-bottom: 10px;
+  }
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--gray-mid);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .info-row:last-child { margin-bottom: 0; }
+  .info-icon {
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  /* Utility */
+  @media (min-width: 600px) {
+    .hero { padding: 56px 32px 44px; }
+    .hero h1 { font-size: 34px; }
+    .day-panel { padding: 24px; max-width: 600px; margin: 0 auto; }
+    .tabs-wrapper { padding: 16px 24px 0; }
+    .tabs { justify-content: center; }
+    .info-bar { max-width: 568px; margin: 24px auto 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Edmond Memorial High School</div>
+  <h1>Boston 2026</h1>
+  <div class="subtitle">Orchestra Trip</div>
+  <div class="dates">March 26 – 29, 2026</div>
+  <div class="hero-skyline">
+    <span style="width:6px;height:18px"></span>
+    <span style="width:8px;height:30px"></span>
+    <span style="width:5px;height:22px"></span>
+    <span style="width:10px;height:38px"></span>
+    <span style="width:6px;height:26px"></span>
+    <span style="width:7px;height:14px"></span>
+    <span style="width:9px;height:34px"></span>
+    <span style="width:5px;height:20px"></span>
+    <span style="width:8px;height:28px"></span>
+    <span style="width:6px;height:16px"></span>
+    <span style="width:11px;height:40px"></span>
+    <span style="width:5px;height:24px"></span>
+    <span style="width:7px;height:32px"></span>
+  </div>
+</div>
+
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <div class="tab active" onclick="showDay(0)">Thu<span class="tab-day">Mar 26</span></div>
+    <div class="tab" onclick="showDay(1)">Fri<span class="tab-day">Mar 27</span></div>
+    <div class="tab" onclick="showDay(2)">Sat<span class="tab-day">Mar 28</span></div>
+    <div class="tab" onclick="showDay(3)">Sun<span class="tab-day">Mar 29</span></div>
+  </div>
+</div>
+
+<!-- THURSDAY -->
+<div class="day-panel active" id="day-0">
+  <div class="day-header">
+    <div class="day-icon">1</div>
+    <div>
+      <h2>Thursday</h2>
+      <div class="day-date">March 26 — Travel & Explore</div>
+    </div>
+  </div>
+  <div class="timeline">
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">3:30 AM</div>
+        <div class="event-title">Group Check-in</div>
+        <div class="event-detail">Oklahoma City Airport</div>
+        <span class="event-tag tag-flight">Flight</span>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">5:30 AM</div>
+        <div class="event-title">Southwest Flight #2681 to Dallas</div>
+        <div class="event-detail">Arrives 6:35 AM — Change planes</div>
+        <span class="event-tag tag-flight">Flight</span>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">7:30 AM</div>
+        <div class="event-title">Southwest Flight #1897 to Boston</div>
+        <div class="event-detail">Arrives 12:05 PM at Logan International</div>
+        <span class="event-tag tag-flight">Flight</span>
+      </div>
+    </div>
+
+    <div class="event meal">
+      <div class="event-card">
+        <div class="event-time">1:30 PM</div>
+        <div class="event-title">Cashback Lunch at Quincy Market</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">Afternoon</div>
+        <div class="event-title">Freedom Trail Free Time</div>
+        <span class="event-tag tag-free">Free Time</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">3:30 PM</div>
+        <div class="event-title">Load bus — depart for Boston Tea Party Ship & Museum</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">4:00 PM</div>
+        <div class="event-title">Boston Tea Party Ship & Museum</div>
+        <span class="event-tag tag-museum">Museum</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">5:30 PM</div>
+        <div class="event-title">Load bus — depart for Cheers</div>
+      </div>
+    </div>
+
+    <div class="event meal">
+      <div class="event-card">
+        <div class="event-time">5:45 PM</div>
+        <div class="event-title">Dinner at Cheers</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">7:15 PM</div>
+        <div class="event-title">Load bus — depart for hotel</div>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">7:45 PM</div>
+        <div class="event-title">Hotel Check-in</div>
+        <div class="event-detail">Holiday Inn Express</div>
+        <span class="event-tag tag-hotel">Hotel</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FRIDAY -->
+<div class="day-panel" id="day-1">
+  <div class="day-header">
+    <div class="day-icon">2</div>
+    <div>
+      <h2>Friday</h2>
+      <div class="day-date">March 27 — Aquarium, Museum & Symphony</div>
+    </div>
+  </div>
+  <div class="timeline">
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">8:00 AM</div>
+        <div class="event-title">Wake up & Breakfast at Hotel</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">9:30 AM</div>
+        <div class="event-title">Load bus — depart for New England Aquarium</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">10:00 AM</div>
+        <div class="event-title">New England Aquarium</div>
+        <span class="event-tag tag-activity">Activity</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">12:00 PM</div>
+        <div class="event-title">Load bus — depart for Boston Public Market</div>
+      </div>
+    </div>
+
+    <div class="event meal">
+      <div class="event-card">
+        <div class="event-time">12:30 PM</div>
+        <div class="event-title">Free Time & Cashback Lunch</div>
+        <div class="event-detail">Boston Public Market</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">2:00 PM</div>
+        <div class="event-title">Load bus — depart for WNDR Museum</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">2:30 PM</div>
+        <div class="event-title">WNDR Museum</div>
+        <span class="event-tag tag-museum">Museum</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">4:15 PM</div>
+        <div class="event-title">Load bus — depart for Fire and Ice</div>
+      </div>
+    </div>
+
+    <div class="event meal">
+      <div class="event-card">
+        <div class="event-time">4:45 PM</div>
+        <div class="event-title">Dinner at Fire and Ice Interactive Grill & Bar</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">6:30 PM</div>
+        <div class="event-title">Load bus — depart for Boston Symphony Hall</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">7:30 PM</div>
+        <div class="event-title">Dvorak Symphony No. 9</div>
+        <div class="event-detail">Boston Symphony Hall — Concert begins 7:30 PM, ends ~10:00 PM</div>
+        <span class="event-tag tag-concert">Concert</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">10:00 PM</div>
+        <div class="event-title">Concert ends — Load bus to return to hotel</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SATURDAY -->
+<div class="day-panel" id="day-2">
+  <div class="day-header">
+    <div class="day-icon">3</div>
+    <div>
+      <h2>Saturday</h2>
+      <div class="day-date">March 28 — Performance Day</div>
+    </div>
+  </div>
+  <div class="timeline">
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">7:15 AM</div>
+        <div class="event-title">Wake up & Breakfast at Hotel</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">8:30 AM</div>
+        <div class="event-title">Load bus — depart for Old South Church</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">9:00 AM</div>
+        <div class="event-title">Old South Church Performance</div>
+        <span class="event-tag tag-performance">Performance</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">10:00 AM</div>
+        <div class="event-title">Load bus — depart for JFK Library</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">10:30 AM</div>
+        <div class="event-title">JFK Library</div>
+        <div class="event-detail">Self-guided tour</div>
+        <span class="event-tag tag-museum">Museum</span>
+      </div>
+    </div>
+
+    <div class="event meal">
+      <div class="event-card">
+        <div class="event-time">12:30 PM</div>
+        <div class="event-title">Cashback Lunch at Quincy Market</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">1:45 PM</div>
+        <div class="event-title">Load bus — depart for Plimoth Patuxet Museum</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">2:45 PM</div>
+        <div class="event-title">Plimoth Patuxet Museum</div>
+        <span class="event-tag tag-museum">Museum</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">4:30 PM</div>
+        <div class="event-title">Load bus — depart for BPYO Rehearsal</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">5:35 PM</div>
+        <div class="event-title">Boston Philharmonic Youth Orchestra Rehearsal</div>
+        <span class="event-tag tag-concert">Concert</span>
+      </div>
+    </div>
+
+    <div class="event meal">
+      <div class="event-card">
+        <div class="event-time">6:30 PM</div>
+        <div class="event-title">Dinner at California Pizza Kitchen</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">7:45 PM</div>
+        <div class="event-title">View Boston</div>
+        <div class="event-detail">Walk over at 7:30 PM</div>
+        <span class="event-tag tag-activity">Activity</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">8:45 PM</div>
+        <div class="event-title">Load bus — return to hotel</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUNDAY -->
+<div class="day-panel" id="day-3">
+  <div class="day-header">
+    <div class="day-icon">4</div>
+    <div>
+      <h2>Sunday</h2>
+      <div class="day-date">March 29 — Explore & Head Home</div>
+    </div>
+  </div>
+  <div class="timeline">
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">7:30 AM</div>
+        <div class="event-title">Wake up</div>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">8:00 AM</div>
+        <div class="event-title">Breakfast at Hotel</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">9:00 AM</div>
+        <div class="event-title">Hotel Check-out</div>
+        <div class="event-detail">Load bus — depart for USS Constitution Museum</div>
+        <span class="event-tag tag-hotel">Hotel</span>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">10:00 AM</div>
+        <div class="event-title">USS Constitution Museum</div>
+        <span class="event-tag tag-museum">Museum</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">11:00 AM</div>
+        <div class="event-title">Load bus — depart for Boston Common</div>
+      </div>
+    </div>
+
+    <div class="event highlight">
+      <div class="event-card">
+        <div class="event-time">11:30 AM</div>
+        <div class="event-title">Free Time at Boston Common</div>
+        <span class="event-tag tag-free">Free Time</span>
+      </div>
+    </div>
+
+    <div class="event meal">
+      <div class="event-card">
+        <div class="event-time">1:00 PM</div>
+        <div class="event-title">Cashback Lunch at Quincy Market</div>
+        <span class="event-tag tag-food">Meal</span>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card">
+        <div class="event-time">2:30 PM</div>
+        <div class="event-title">Load bus — depart for airport</div>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">3:00 PM</div>
+        <div class="event-title">Group Check-in</div>
+        <div class="event-detail">Boston Logan International Airport</div>
+        <span class="event-tag tag-flight">Flight</span>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">5:40 PM</div>
+        <div class="event-title">Southwest Flight #883 to Dallas</div>
+        <div class="event-detail">Arrives 9:00 PM — Change planes</div>
+        <span class="event-tag tag-flight">Flight</span>
+      </div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-time">10:10 PM</div>
+        <div class="event-title">Southwest Flight #3273 to Oklahoma City</div>
+        <div class="event-detail">Arrives 11:10 PM — Collect luggage</div>
+        <span class="event-tag tag-flight">Flight</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="info-bar">
+  <h3>Quick Info</h3>
+  <div class="info-row">
+    <span class="info-icon">&#9992;</span>
+    <span>All flights are on Southwest Airlines</span>
+  </div>
+  <div class="info-row">
+    <span class="info-icon">&#127828;</span>
+    <span>"Cashback Lunch" = students buy their own meals</span>
+  </div>
+  <div class="info-row">
+    <span class="info-icon">&#127976;</span>
+    <span>Hotel: Holiday Inn Express, Boston area</span>
+  </div>
+</div>
+
+<script>
+function showDay(index) {
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', i === index);
+  });
+  document.querySelectorAll('.day-panel').forEach((p, i) => {
+    p.classList.toggle('active', i === index);
+  });
+  window.scrollTo({ top: document.querySelector('.tabs-wrapper').offsetTop - 10, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>

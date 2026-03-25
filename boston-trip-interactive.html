@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EMHS Orchestra – Boston 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  :root {
+    --maroon: #7A0000;
+    --maroon-dark: #5a0000;
+    --maroon-light: #9a1a1a;
+    --gray-dark: #1a1a1a;
+    --gray-mid: #565656;
+    --gray-soft: #888;
+    --gray-light: #e5e7e6;
+    --white: #ffffff;
+    --bg: #f5f4f2;
+    --card: #ffffff;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--gray-dark);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 120px;
+    overflow-x: hidden;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(160deg, var(--maroon) 0%, var(--maroon-dark) 50%, #3a0000 100%);
+    color: var(--white);
+    padding: 52px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80%;
+    left: -30%;
+    width: 160%;
+    height: 250%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.07) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  .hero .subtitle { font-size: 18px; font-weight: 500; opacity: 0.9; margin-bottom: 4px; }
+  .hero .dates { font-size: 14px; opacity: 0.65; font-weight: 400; }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 24px;
+  }
+  .hero-stat {
+    text-align: center;
+  }
+  .hero-stat .stat-num {
+    font-size: 22px;
+    font-weight: 800;
+    display: block;
+  }
+  .hero-stat .stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    font-weight: 600;
+  }
+
+  /* ── Nav Tabs ── */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: rgba(245,244,242,0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .tabs-row {
+    display: flex;
+    gap: 6px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs-row::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 2px solid transparent;
+    background: var(--card);
+    color: var(--gray-mid);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tab.active {
+    background: var(--maroon);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(122,0,0,0.35);
+  }
+  .tab .tab-day { display: block; font-size: 10px; font-weight: 500; opacity: 0.65; margin-top: 2px; }
+  .tab.active .tab-day { opacity: 0.8; }
+
+  /* Section nav pills */
+  .section-nav {
+    display: flex;
+    gap: 8px;
+    padding: 8px 16px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .section-nav::-webkit-scrollbar { display: none; }
+  .section-pill {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: var(--gray-soft);
+    border: 1.5px solid var(--gray-light);
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .section-pill.active-pill {
+    background: var(--maroon);
+    color: white;
+    border-color: var(--maroon);
+  }
+
+  /* ── Day Panel ── */
+  .day-panel { display: none; padding: 16px; }
+  .day-panel.active { display: block; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px; padding: 0 4px;
+  }
+  .day-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+    color: white; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(122,0,0,0.25);
+  }
+  .day-header h2 { font-size: 22px; font-weight: 800; color: var(--gray-dark); }
+  .day-header .day-date { font-size: 13px; color: var(--gray-mid); font-weight: 500; }
+
+  /* ── Timeline ── */
+  .timeline { position: relative; padding-left: 22px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px;
+    width: 2px; background: linear-gradient(to bottom, var(--maroon), var(--gray-light));
+    border-radius: 2px;
+  }
+
+  .event { position: relative; margin-bottom: 14px; padding-left: 22px; }
+  .event::before {
+    content: ''; position: absolute; left: -18px; top: 18px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--white); border: 3px solid var(--maroon); z-index: 1;
+  }
+  .event.transit::before {
+    width: 8px; height: 8px; left: -16px; top: 14px;
+    border-color: #ccc; background: #e0e0e0;
+  }
+
+  /* ── Event Card ── */
+  .event-card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .event-card:active { transform: scale(0.985); }
+
+  .event-card-top {
+    padding: 14px 16px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+  }
+  .event-card-top.expandable::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--gray-soft);
+    border-bottom: 2px solid var(--gray-soft);
+    transform: translateY(-60%) rotate(45deg);
+    transition: transform 0.25s ease;
+  }
+  .event-card-top.expandable.open::after {
+    transform: translateY(-30%) rotate(-135deg);
+  }
+
+  .event.highlight .event-card {
+    border-left: 4px solid var(--maroon);
+    background: linear-gradient(135deg, #fff8f8 0%, #ffffff 100%);
+  }
+  .event.transit .event-card {
+    background: var(--gray-light); box-shadow: none; border-radius: var(--radius-sm);
+  }
+  .event.transit .event-card-top { padding: 10px 14px; }
+  .event.meal .event-card { border-left: 4px solid #e8913a; }
+  .event.flight-event .event-card { border-left: 4px solid #1a6fb5; }
+
+  .event-time {
+    font-size: 11px; font-weight: 700; color: var(--maroon);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;
+  }
+  .event.transit .event-time { color: #999; font-weight: 600; }
+  .event-title { font-size: 15px; font-weight: 600; color: var(--gray-dark); line-height: 1.35; }
+  .event.transit .event-title { font-size: 13px; font-weight: 500; color: var(--gray-mid); }
+  .event-detail { font-size: 13px; color: var(--gray-mid); margin-top: 3px; line-height: 1.4; }
+
+  .event-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .event-tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.4px;
+    text-transform: uppercase; padding: 4px 9px; border-radius: 6px;
+  }
+  .tag-flight { background: #e8f4fd; color: #1a6fb5; }
+  .tag-food { background: #fef3e2; color: #b5711a; }
+  .tag-activity { background: #f0e8fd; color: #6b3fb5; }
+  .tag-performance { background: #fde8e8; color: #b53f3f; }
+  .tag-hotel { background: #e8fde8; color: #3fb55a; }
+  .tag-concert { background: #fde8f5; color: #b53f8a; }
+  .tag-museum { background: #e8f0fd; color: #3f6bb5; }
+  .tag-free { background: #f5fde8; color: #6bb53f; }
+
+  /* ── Expandable Detail Panel ── */
+  .event-expand {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .event-expand.open {
+    max-height: 800px;
+  }
+  .event-expand-inner {
+    padding: 0 16px 16px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .venue-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    margin: 12px 0;
+    background: var(--gray-light);
+  }
+
+  .venue-desc {
+    font-size: 13px;
+    color: var(--gray-mid);
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+
+  .venue-fact {
+    background: #fef9ee;
+    border-left: 3px solid #e8b84a;
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #7a6420;
+    margin-bottom: 12px;
+  }
+  .venue-fact strong { color: #5a4a10; }
+
+  .action-buttons {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .action-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .action-btn:active { transform: scale(0.96); }
+  .btn-map {
+    background: #e8f4fd;
+    color: #1a6fb5;
+  }
+  .btn-web {
+    background: #f0e8fd;
+    color: #6b3fb5;
+  }
+  .btn-call {
+    background: #e8fde8;
+    color: #2d8a3e;
+  }
+  .btn-share {
+    background: var(--gray-light);
+    color: var(--gray-mid);
+  }
+
+  .action-btn svg {
+    width: 16px; height: 16px; flex-shrink: 0;
+  }
+
+  /* ── Info Sections ── */
+  .info-section {
+    margin: 20px 16px 0;
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .info-section-header {
+    padding: 16px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gray-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .info-section-header::after {
+    content: '';
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--gray-soft);
+    border-bottom: 2px solid var(--gray-soft);
+    transform: rotate(45deg);
+    transition: transform 0.25s;
+    flex-shrink: 0;
+  }
+  .info-section-header.open::after {
+    transform: rotate(-135deg);
+  }
+  .info-section-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .info-section-body.open {
+    max-height: 1200px;
+  }
+  .info-section-content {
+    padding: 0 18px 18px;
+  }
+  .info-row {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 13px; color: var(--gray-mid);
+    margin-bottom: 10px; line-height: 1.5;
+  }
+  .info-row:last-child { margin-bottom: 0; }
+  .info-icon { flex-shrink: 0; width: 22px; text-align: center; font-size: 16px; }
+
+  .packing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .packing-item {
+    font-size: 13px;
+    color: var(--gray-mid);
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .packing-check {
+    width: 20px; height: 20px;
+    border: 2px solid var(--gray-light);
+    border-radius: 6px;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .packing-check.checked {
+    background: var(--maroon);
+    border-color: var(--maroon);
+  }
+  .packing-check.checked::after {
+    content: '';
+    width: 5px; height: 9px;
+    border: solid white; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-top: -2px;
+  }
+  .packing-item.done { text-decoration: line-through; color: #bbb; }
+
+  .weather-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    text-align: center;
+  }
+  .weather-day {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 12px 8px;
+  }
+  .weather-day .w-label { font-size: 11px; font-weight: 600; color: var(--gray-mid); }
+  .weather-day .w-icon { font-size: 28px; margin: 6px 0; }
+  .weather-day .w-temp { font-size: 15px; font-weight: 700; color: var(--gray-dark); }
+  .weather-day .w-range { font-size: 11px; color: var(--gray-soft); }
+
+  /* ── Responsive ── */
+  @media (min-width: 600px) {
+    .hero { padding: 60px 32px 40px; }
+    .hero h1 { font-size: 38px; }
+    .day-panel { padding: 24px; max-width: 640px; margin: 0 auto; }
+    .tabs-row { justify-content: center; }
+    .section-nav { justify-content: center; }
+    .info-section { max-width: 608px; margin-left: auto; margin-right: auto; margin-top: 20px; }
+  }
+
+  /* smooth-scroll for anchor nav */
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- ════════ HERO ════════ -->
+<div class="hero">
+  <div class="hero-badge">Edmond Memorial High School</div>
+  <h1>Boston 2026</h1>
+  <div class="subtitle">Orchestra Trip</div>
+  <div class="dates">March 26 – 29, 2026</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="stat-num">4</span><span class="stat-label">Days</span></div>
+    <div class="hero-stat"><span class="stat-num">15+</span><span class="stat-label">Venues</span></div>
+    <div class="hero-stat"><span class="stat-num">2</span><span class="stat-label">Concerts</span></div>
+    <div class="hero-stat"><span class="stat-num">1</span><span class="stat-label">Performance</span></div>
+  </div>
+</div>
+
+<!-- ════════ NAV ════════ -->
+<div class="nav-bar">
+  <div class="tabs-row">
+    <div class="tab active" onclick="showDay(0)">Thu<span class="tab-day">Mar 26</span></div>
+    <div class="tab" onclick="showDay(1)">Fri<span class="tab-day">Mar 27</span></div>
+    <div class="tab" onclick="showDay(2)">Sat<span class="tab-day">Mar 28</span></div>
+    <div class="tab" onclick="showDay(3)">Sun<span class="tab-day">Mar 29</span></div>
+  </div>
+  <div class="section-nav" id="sectionNav"></div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     DAY 1 — THURSDAY
+     ════════════════════════════════════════════ -->
+<div class="day-panel active" id="day-0">
+  <div class="day-header">
+    <div class="day-icon">1</div>
+    <div><h2>Thursday</h2><div class="day-date">March 26 — Travel & Explore</div></div>
+  </div>
+  <div class="timeline">
+
+    <!-- OKC Airport -->
+    <div class="event flight-event">
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-time">3:30 AM</div>
+          <div class="event-title">Group Check-in at OKC Airport</div>
+          <div class="event-detail">Will Rogers World Airport</div>
+          <div class="event-tags"><span class="event-tag tag-flight">Flight</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flight 1 -->
+    <div class="event flight-event">
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-time">5:30 AM</div>
+          <div class="event-title">Southwest #2681 → Dallas</div>
+          <div class="event-detail">Arrives 6:35 AM — Change planes in Dallas</div>
+          <div class="event-tags"><span class="event-tag tag-flight">Flight</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flight 2 -->
+    <div class="event flight-event">
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-time">7:30 AM</div>
+          <div class="event-title">Southwest #1897 → Boston</div>
+          <div class="event-detail">Arrives 12:05 PM at Logan International</div>
+          <div class="event-tags"><span class="event-tag tag-flight">Flight</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quincy Market Lunch -->
+    <div class="event meal" data-section="Quincy Market">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">1:30 PM</div>
+          <div class="event-title">Cashback Lunch at Quincy Market</div>
+          <div class="event-detail">Faneuil Hall Marketplace</div>
+          <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Quincy Market is a massive food hall inside the historic Faneuil Hall Marketplace. Choose from dozens of vendors — lobster rolls, clam chowder, pizza, and more. It's been a Boston gathering spot since 1826!</div>
+            <div class="venue-fact"><strong>Must try:</strong> A New England clam chowder in a bread bowl — it's a Boston rite of passage. Also, the lobster rolls here are legendary.</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Quincy+Market+Boston+MA" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://faneuilhallmarketplace.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Freedom Trail -->
+    <div class="event highlight" data-section="Freedom Trail">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">Afternoon</div>
+          <div class="event-title">Freedom Trail Free Time</div>
+          <div class="event-tags"><span class="event-tag tag-free">Free Time</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">The Freedom Trail is a 2.5-mile red-brick walking path through downtown Boston that leads to 16 historically significant sites from the American Revolution, including Paul Revere's House, the Old North Church, and the site of the Boston Massacre.</div>
+            <div class="venue-fact"><strong>Look down!</strong> Follow the red line painted or bricked into the sidewalk — it guides you along the entire trail. You can't get lost!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Freedom+Trail+Boston+MA" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.thefreedomtrail.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Trail Map
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">3:30 PM</div>
+        <div class="event-title">Load bus → Boston Tea Party Ship & Museum</div>
+      </div></div>
+    </div>
+
+    <!-- Tea Party Museum -->
+    <div class="event highlight" data-section="Tea Party Museum">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">4:00 PM</div>
+          <div class="event-title">Boston Tea Party Ship & Museum</div>
+          <div class="event-tags"><span class="event-tag tag-museum">Museum</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">This floating museum brings December 16, 1773 back to life. You'll board a replica 18th-century sailing vessel, participate in a live reenactment, and actually throw tea crates overboard into Boston Harbor — just like the Sons of Liberty did!</div>
+            <div class="venue-fact"><strong>Fun fact:</strong> The tea thrown into the harbor that night was worth about $1.7 million in today's money. That's 342 chests of East India Company tea!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Boston+Tea+Party+Ships+Museum+306+Congress+St+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.bostonteapartyship.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">5:30 PM</div>
+        <div class="event-title">Load bus → Cheers</div>
+      </div></div>
+    </div>
+
+    <!-- Cheers -->
+    <div class="event meal" data-section="Cheers">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">5:45 PM</div>
+          <div class="event-title">Dinner at Cheers</div>
+          <div class="event-detail">The original Cheers bar from the TV show</div>
+          <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Yes, THE Cheers — "where everybody knows your name!" This Beacon Hill pub inspired the iconic 1980s sitcom. The downstairs bar is a replica of the TV set, and it serves classic American fare: burgers, wings, and New England favorites.</div>
+            <div class="venue-fact"><strong>TV trivia:</strong> The show "Cheers" ran for 11 seasons (1982–1993) and won 28 Emmy Awards. The exterior of this actual building was used in the opening credits!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Cheers+Beacon+Hill+84+Beacon+St+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.cheersboston.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Menu
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">7:15 PM</div>
+        <div class="event-title">Load bus → Hotel</div>
+      </div></div>
+    </div>
+
+    <!-- Hotel -->
+    <div class="event" data-section="Hotel">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">7:45 PM</div>
+          <div class="event-title">Hotel Check-in</div>
+          <div class="event-detail">Holiday Inn Express</div>
+          <div class="event-tags"><span class="event-tag tag-hotel">Hotel</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Settle in for the night. The Holiday Inn Express includes complimentary breakfast each morning — no need to worry about morning meals!</div>
+            <div class="venue-fact"><strong>Reminder:</strong> Get to bed at a reasonable hour — tomorrow is packed with activities starting at 8 AM!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     DAY 2 — FRIDAY
+     ════════════════════════════════════════════ -->
+<div class="day-panel" id="day-1">
+  <div class="day-header">
+    <div class="day-icon">2</div>
+    <div><h2>Friday</h2><div class="day-date">March 27 — Aquarium, Museum & Symphony</div></div>
+  </div>
+  <div class="timeline">
+
+    <div class="event meal">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">8:00 AM</div>
+        <div class="event-title">Wake up & Breakfast at Hotel</div>
+        <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+      </div></div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">9:30 AM</div>
+        <div class="event-title">Load bus → New England Aquarium</div>
+      </div></div>
+    </div>
+
+    <!-- Aquarium -->
+    <div class="event highlight" data-section="Aquarium">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">10:00 AM</div>
+          <div class="event-title">New England Aquarium</div>
+          <div class="event-tags"><span class="event-tag tag-activity">Activity</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Home to thousands of aquatic animals, the centerpiece is the Giant Ocean Tank — a 200,000-gallon, four-story Caribbean coral reef teeming with sea turtles, sharks, stingrays, and tropical fish. The penguin exhibit at the base is always a crowd favorite.</div>
+            <div class="venue-fact"><strong>Don't miss:</strong> Myrtle the Green Sea Turtle — she's been living in the Giant Ocean Tank since the aquarium opened in 1969 and weighs over 500 pounds!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=New+England+Aquarium+1+Central+Wharf+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.neaq.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">12:00 PM</div>
+        <div class="event-title">Load bus → Boston Public Market</div>
+      </div></div>
+    </div>
+
+    <!-- Boston Public Market -->
+    <div class="event meal" data-section="Public Market">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">12:30 PM</div>
+          <div class="event-title">Free Time & Cashback Lunch</div>
+          <div class="event-detail">Boston Public Market</div>
+          <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">An indoor, year-round marketplace featuring over 30 local New England vendors selling fresh food, produce, baked goods, and artisan products. Great spot to grab something unique.</div>
+            <div class="venue-fact"><strong>Local pick:</strong> Try the fresh pasta from Pasta by Gio, or grab artisan donuts from Union Square Donuts!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Boston+Public+Market+100+Hanover+St+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://bostonpublicmarket.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Vendors
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">2:00 PM</div>
+        <div class="event-title">Load bus → WNDR Museum</div>
+      </div></div>
+    </div>
+
+    <!-- WNDR Museum -->
+    <div class="event highlight" data-section="WNDR Museum">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">2:30 PM</div>
+          <div class="event-title">WNDR Museum</div>
+          <div class="event-tags"><span class="event-tag tag-museum">Museum</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">An immersive, Instagram-worthy art and science experience. Walk through rooms with infinity mirrors, interactive light installations, and mind-bending digital art. Yayoi Kusama's famous "Infinity Mirror Room" is the star attraction.</div>
+            <div class="venue-fact"><strong>Photo tip:</strong> Charge your phone! Every room is designed for photos and videos. The infinity mirror rooms look best on camera with your flash OFF.</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=WNDR+Museum+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.wndrmuseum.com/boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">4:15 PM</div>
+        <div class="event-title">Load bus → Fire and Ice</div>
+      </div></div>
+    </div>
+
+    <!-- Fire and Ice -->
+    <div class="event meal" data-section="Fire & Ice">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">4:45 PM</div>
+          <div class="event-title">Dinner at Fire & Ice Interactive Grill</div>
+          <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">A choose-your-own-stir-fry restaurant! Pick your raw ingredients from a massive buffet bar — meats, seafood, veggies, noodles, and sauces — then watch the chefs cook it on a giant circular grill right in front of you. Go back as many times as you want!</div>
+            <div class="venue-fact"><strong>Strategy:</strong> Don't overload your first bowl — you can go back unlimited times. Try different sauce combos each round!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Fire+and+Ice+Restaurant+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.fire-ice.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Menu
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">6:30 PM</div>
+        <div class="event-title">Load bus → Boston Symphony Hall</div>
+      </div></div>
+    </div>
+
+    <!-- BSO Concert -->
+    <div class="event highlight" data-section="Symphony">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">7:30 PM</div>
+          <div class="event-title">Dvorak Symphony No. 9</div>
+          <div class="event-detail">Boston Symphony Hall — Ends ~10:00 PM</div>
+          <div class="event-tags"><span class="event-tag tag-concert">Concert</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Boston Symphony Hall is one of the greatest concert halls in the world, renowned for its near-perfect acoustics. Tonight you'll hear Dvorak's "New World Symphony" — one of the most famous and beloved symphonies ever written, composed in 1893 while Dvorak lived in New York City.</div>
+            <div class="venue-fact"><strong>Listen for:</strong> The famous English horn solo in the 2nd movement (Largo) — it's so beautiful it was later turned into the song "Goin' Home."</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Boston+Symphony+Hall+301+Massachusetts+Ave+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.bso.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                BSO Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">10:00 PM</div>
+        <div class="event-title">Concert ends → Bus to hotel</div>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     DAY 3 — SATURDAY
+     ════════════════════════════════════════════ -->
+<div class="day-panel" id="day-2">
+  <div class="day-header">
+    <div class="day-icon">3</div>
+    <div><h2>Saturday</h2><div class="day-date">March 28 — Performance Day</div></div>
+  </div>
+  <div class="timeline">
+
+    <div class="event meal">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">7:15 AM</div>
+        <div class="event-title">Wake up & Breakfast at Hotel</div>
+        <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+      </div></div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">8:30 AM</div>
+        <div class="event-title">Load bus → Old South Church</div>
+      </div></div>
+    </div>
+
+    <!-- Old South Church Performance -->
+    <div class="event highlight" data-section="Performance">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">9:00 AM</div>
+          <div class="event-title">Old South Church Performance</div>
+          <div class="event-tags"><span class="event-tag tag-performance">Performance</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">The EMHS Orchestra performs in one of Boston's most stunning architectural landmarks! Old South Church, built in 1874 in the Venetian Gothic style, sits on Copley Square with magnificent stained glass and incredible acoustics perfect for orchestral music.</div>
+            <div class="venue-fact"><strong>Wow factor:</strong> This church has been an active congregation since 1669 — that's over 350 years. Benjamin Franklin was baptized at the original Old South Meeting House!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Old+South+Church+645+Boylston+St+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.oldsouth.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">10:00 AM</div>
+        <div class="event-title">Load bus → JFK Library</div>
+      </div></div>
+    </div>
+
+    <!-- JFK Library -->
+    <div class="event highlight" data-section="JFK Library">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">10:30 AM</div>
+          <div class="event-title">JFK Presidential Library & Museum</div>
+          <div class="event-detail">Self-guided tour</div>
+          <div class="event-tags"><span class="event-tag tag-museum">Museum</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Designed by architect I.M. Pei, this stunning waterfront museum tells the story of President John F. Kennedy's life, legacy, and the era of the 1960s. The exhibits include the Oval Office recreation, the Space Race gallery, and multimedia presentations with original footage.</div>
+            <div class="venue-fact"><strong>Don't miss:</strong> The full-scale replica of the Oval Office as it looked during JFK's presidency, and the glass pavilion with panoramic views of Boston Harbor.</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=John+F+Kennedy+Presidential+Library+Museum+Columbia+Point+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.jfklibrary.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event meal" data-section="Quincy Market">
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-time">12:30 PM</div>
+          <div class="event-title">Cashback Lunch at Quincy Market</div>
+          <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">1:45 PM</div>
+        <div class="event-title">Load bus → Plimoth Patuxet Museum</div>
+      </div></div>
+    </div>
+
+    <!-- Plimoth Patuxet -->
+    <div class="event highlight" data-section="Plimoth Patuxet">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">2:45 PM</div>
+          <div class="event-title">Plimoth Patuxet Museum</div>
+          <div class="event-tags"><span class="event-tag tag-museum">Museum</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Step back to 1627! This living history museum recreates the original Plymouth Colony and a Wampanoag homesite. Costumed "Pilgrims" stay in character and speak in 17th-century English. The Wampanoag interpreters share their people's real history and traditions — past and present.</div>
+            <div class="venue-fact"><strong>Fun fact:</strong> The Mayflower II, a full-scale replica of the original ship, is docked nearby. The original Mayflower voyage took 66 days across the Atlantic in 1620!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Plimoth+Patuxet+Museums+137+Warren+Ave+Plymouth+MA" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://plimoth.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">4:30 PM</div>
+        <div class="event-title">Load bus → BPYO Rehearsal</div>
+      </div></div>
+    </div>
+
+    <!-- BPYO -->
+    <div class="event highlight" data-section="BPYO">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">5:35 PM</div>
+          <div class="event-title">Boston Philharmonic Youth Orchestra Rehearsal</div>
+          <div class="event-tags"><span class="event-tag tag-concert">Concert</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">A rare behind-the-scenes experience! The BPYO is one of the top youth orchestras in the country, conducted by the legendary Benjamin Zander. Watch talented young musicians (ages 12–21) rehearse at a professional level — an inspiring experience for any orchestra student.</div>
+            <div class="venue-fact"><strong>Who is Benjamin Zander?</strong> A world-renowned conductor famous for his TED Talk on "The Transformative Power of Classical Music" (20M+ views). He believes everyone loves classical music — they just don't know it yet!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-web" href="https://www.bostonphil.org/bpyo/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                BPYO Website
+              </a>
+              <a class="action-btn btn-web" href="https://www.ted.com/talks/benjamin_zander_the_transformative_power_of_classical_music" target="_blank" rel="noopener" style="background:#fde8e8;color:#b53f3f">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Zander TED Talk
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CPK -->
+    <div class="event meal" data-section="Dinner">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">6:30 PM</div>
+          <div class="event-title">Dinner at California Pizza Kitchen</div>
+          <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Located near the Prudential Center. CPK is known for creative pizzas, pastas, and salads. A reliable crowd-pleaser with something for everyone.</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=California+Pizza+Kitchen+Prudential+Center+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Boston -->
+    <div class="event highlight" data-section="View Boston">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">7:45 PM</div>
+          <div class="event-title">View Boston</div>
+          <div class="event-detail">Walk over at 7:30 PM</div>
+          <div class="event-tags"><span class="event-tag tag-activity">Activity</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Boston's premier observation deck atop the Prudential Tower — 52 stories up! Features indoor and outdoor viewing areas with 360-degree panoramic views of the entire Boston skyline, the Charles River, Cambridge, and on a clear night, you can see for miles. There's also an open-air rooftop called "Cloud Terrace."</div>
+            <div class="venue-fact"><strong>Night views:</strong> You're going at sunset/dusk — arguably the BEST time. Watch the city lights come alive from 700+ feet up!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=View+Boston+Prudential+Tower+800+Boylston+St+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://www.viewboston.com/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">8:45 PM</div>
+        <div class="event-title">Load bus → Hotel</div>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     DAY 4 — SUNDAY
+     ════════════════════════════════════════════ -->
+<div class="day-panel" id="day-3">
+  <div class="day-header">
+    <div class="day-icon">4</div>
+    <div><h2>Sunday</h2><div class="day-date">March 29 — Explore & Head Home</div></div>
+  </div>
+  <div class="timeline">
+
+    <div class="event">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">7:30 AM</div>
+        <div class="event-title">Wake up</div>
+      </div></div>
+    </div>
+
+    <div class="event meal">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">8:00 AM</div>
+        <div class="event-title">Breakfast at Hotel</div>
+        <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+      </div></div>
+    </div>
+
+    <div class="event">
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-time">9:00 AM</div>
+          <div class="event-title">Hotel Check-out</div>
+          <div class="event-detail">Load bus → USS Constitution Museum</div>
+          <div class="event-tags"><span class="event-tag tag-hotel">Hotel</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- USS Constitution -->
+    <div class="event highlight" data-section="USS Constitution">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">10:00 AM</div>
+          <div class="event-title">USS Constitution Museum</div>
+          <div class="event-tags"><span class="event-tag tag-museum">Museum</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Visit "Old Ironsides" — the world's oldest commissioned warship still afloat! Launched in 1797, the USS Constitution earned her nickname because cannonballs seemed to bounce off her thick oak hull. Active-duty Navy sailors still serve aboard her today.</div>
+            <div class="venue-fact"><strong>Why "Old Ironsides"?</strong> During the War of 1812 battle with HMS Guerriere, a sailor saw a cannonball bounce off the hull and shouted "Her sides are made of iron!" The name stuck for over 200 years.</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=USS+Constitution+Museum+Charlestown+Navy+Yard+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+              <a class="action-btn btn-web" href="https://ussconstitutionmuseum.org/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                Website
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">11:00 AM</div>
+        <div class="event-title">Load bus → Boston Common</div>
+      </div></div>
+    </div>
+
+    <!-- Boston Common -->
+    <div class="event highlight" data-section="Boston Common">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">11:30 AM</div>
+          <div class="event-title">Free Time at Boston Common</div>
+          <div class="event-tags"><span class="event-tag tag-free">Free Time</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">America's oldest public park, established in 1634! This 50-acre green space in the heart of Boston is perfect for relaxing, exploring, and taking photos. Check out the Frog Pond, the Soldiers and Sailors Monument, and the famous "Make Way for Ducklings" statues in the adjacent Public Garden.</div>
+            <div class="venue-fact"><strong>Photo op:</strong> The "Make Way for Ducklings" bronze statues in the Public Garden (just across Charles Street) are Boston's most beloved and most photographed landmark. Based on the classic children's book!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Boston+Common+139+Tremont+St+Boston" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Last lunch -->
+    <div class="event meal" data-section="Quincy Market">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">1:00 PM</div>
+          <div class="event-title">Cashback Lunch at Quincy Market</div>
+          <div class="event-tags"><span class="event-tag tag-food">Meal</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Last chance for Boston food! Get that lobster roll you've been thinking about, or try something new from a vendor you missed earlier in the trip.</div>
+            <div class="venue-fact"><strong>Souvenir tip:</strong> The shops around Faneuil Hall have great Boston souvenirs if you haven't grabbed any yet!</div>
+            <div class="action-buttons">
+              <a class="action-btn btn-map" href="https://maps.apple.com/?q=Quincy+Market+Boston+MA" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Directions
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event transit">
+      <div class="event-card"><div class="event-card-top">
+        <div class="event-time">2:30 PM</div>
+        <div class="event-title">Load bus → Airport</div>
+      </div></div>
+    </div>
+
+    <!-- Airport -->
+    <div class="event flight-event">
+      <div class="event-card">
+        <div class="event-card-top">
+          <div class="event-time">3:00 PM</div>
+          <div class="event-title">Group Check-in at Logan Airport</div>
+          <div class="event-detail">Boston Logan International Airport</div>
+          <div class="event-tags"><span class="event-tag tag-flight">Flight</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flight home 1 -->
+    <div class="event flight-event">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">5:40 PM</div>
+          <div class="event-title">Southwest #883 → Dallas</div>
+          <div class="event-detail">Arrives 9:00 PM — Change planes</div>
+          <div class="event-tags"><span class="event-tag tag-flight">Flight</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-fact"><strong>Reminder:</strong> You'll gain 1 hour going back to Central Time. Dallas arrival is 9:00 PM Central.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Flight home 2 -->
+    <div class="event flight-event">
+      <div class="event-card">
+        <div class="event-card-top expandable" onclick="toggle(this)">
+          <div class="event-time">10:10 PM</div>
+          <div class="event-title">Southwest #3273 → Oklahoma City</div>
+          <div class="event-detail">Arrives 11:10 PM — Collect luggage</div>
+          <div class="event-tags"><span class="event-tag tag-flight">Flight</span></div>
+        </div>
+        <div class="event-expand">
+          <div class="event-expand-inner">
+            <div class="venue-desc">Final flight home! Arrive at Will Rogers World Airport at 11:10 PM. Collect checked luggage at baggage claim and meet your families.</div>
+            <div class="venue-fact"><strong>Welcome home!</strong> What an incredible trip. Don't forget to download all your photos before they get lost in the camera roll abyss!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════ BOTTOM SECTIONS ════════ -->
+
+<!-- All Flights -->
+<div class="info-section">
+  <div class="info-section-header" onclick="toggleSection(this)">Flight Summary</div>
+  <div class="info-section-body">
+    <div class="info-section-content">
+      <div style="font-size:13px;color:var(--gray-mid);line-height:1.8">
+        <div style="font-weight:700;color:var(--gray-dark);margin-bottom:4px">Outbound — Thu, March 26</div>
+        <div>OKC → DAL: <strong>SW #2681</strong> — Depart 5:30 AM, Arrive 6:35 AM</div>
+        <div>DAL → BOS: <strong>SW #1897</strong> — Depart 7:30 AM, Arrive 12:05 PM ET</div>
+        <div style="font-weight:700;color:var(--gray-dark);margin-top:12px;margin-bottom:4px">Return — Sun, March 29</div>
+        <div>BOS → DAL: <strong>SW #883</strong> — Depart 5:40 PM ET, Arrive 9:00 PM CT</div>
+        <div>DAL → OKC: <strong>SW #3273</strong> — Depart 10:10 PM, Arrive 11:10 PM</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:32px 16px 8px;font-size:11px;color:#bbb">
+  EMHS Orchestra — Boston 2026
+</div>
+
+<script>
+// ── Day tab switching ──
+function showDay(index) {
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === index));
+  document.querySelectorAll('.day-panel').forEach((p, i) => p.classList.toggle('active', i === index));
+  buildSectionNav(index);
+  window.scrollTo({ top: document.querySelector('.nav-bar').offsetTop, behavior: 'smooth' });
+}
+
+// ── Expand/collapse event cards ──
+function toggle(el) {
+  const expand = el.nextElementSibling;
+  if (!expand || !expand.classList.contains('event-expand')) return;
+  const isOpen = expand.classList.contains('open');
+  expand.classList.toggle('open');
+  el.classList.toggle('open');
+}
+
+// ── Expand/collapse info sections ──
+function toggleSection(el) {
+  const body = el.nextElementSibling;
+  el.classList.toggle('open');
+  body.classList.toggle('open');
+}
+
+// ── Section nav pills ──
+function buildSectionNav(dayIndex) {
+  const panel = document.getElementById('day-' + dayIndex);
+  const nav = document.getElementById('sectionNav');
+  nav.innerHTML = '';
+  const events = panel.querySelectorAll('.event[data-section]');
+  events.forEach(ev => {
+    const label = ev.getAttribute('data-section');
+    const pill = document.createElement('div');
+    pill.className = 'section-pill';
+    pill.textContent = label;
+    pill.onclick = () => {
+      document.querySelectorAll('.section-pill').forEach(p => p.classList.remove('active-pill'));
+      pill.classList.add('active-pill');
+      ev.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      // Auto-expand the card
+      const top = ev.querySelector('.event-card-top.expandable');
+      const expand = top ? top.nextElementSibling : null;
+      if (top && expand && !expand.classList.contains('open')) {
+        expand.classList.add('open');
+        top.classList.add('open');
+      }
+    };
+    nav.appendChild(pill);
+  });
+}
+
+// ── Init ──
+buildSectionNav(0);
+</script>
+
+</body>
+</html>
